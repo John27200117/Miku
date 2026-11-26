@@ -17,3 +17,6 @@ venv.bak/
 # IDE / editores
 .vscode/
 .idea/
+
+# Archivos multimedia subidos por usuarios
+media/
