@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+{% if user.is_authenticated %}
+
+  {# ---- Panel según rol ---- #}
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6 text-center">
+
+      <h1 class="display-6 fw-bold mb-1">Bienvenido, {{ user.username }}</h1>
+
+      {% if user.rol == "ADMIN" %}
+        <p class="text-muted mb-4">Tienes acceso al panel de administración.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="/restaurantes/pendientes/" class="btn btn-primary px-4">
+            Ver establecimientos pendientes
+          </a>
+          <a href="/admin/" class="btn btn-outline-secondary px-4">
+            Panel Django Admin
+          </a>
+        </div>
+
+      {% elif user.rol == "RESTAURANTE" %}
+        <p class="text-muted mb-4">Gestiona tu establecimiento y tus platos.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="/restaurantes/mi-establecimiento/" class="btn btn-primary px-4">
+            Mi establecimiento
+          </a>
+          <a href="/platos/" class="btn btn-outline-primary px-4">
+            Mis platos
+          </a>
+        </div>
+
+      {% else %}{# CLIENTE #}
+        <p class="text-muted mb-4">Descubre restaurantes y consulta sus platos en Ayacucho.</p>
+        <div class="alert alert-info d-inline-block px-4 py-3">
+          El catálogo público de restaurantes y platos estará disponible próximamente.
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+{% else %}
+
+  {# ---- Hero + formulario de login ---- #}
+  <div class="row align-items-center g-5">
+
+    {# Columna izquierda: identidad y descripción #}
+    <div class="col-lg-6 text-center text-lg-start">
+      <p class="text-primary fw-bold text-uppercase small mb-1 ls-wide">Ayacucho, Perú</p>
+      <h1 class="display-4 fw-bold mb-3">
+        Descubre<br>
+        <span class="text-primary">restaurantes</span><br>
+        en MIKU
+      </h1>
+      <p class="lead text-muted mb-4">
+        Consulta la carta de los mejores restaurantes de Ayacucho.<br>
+        Si tienes un restaurante, registra tu establecimiento y comienza a publicar tus platos.
+      </p>
+      <a href="/registro/" class="btn btn-outline-primary">
+        ¿No tienes cuenta? Regístrate gratis
+      </a>
+    </div>
+
+    {# Columna derecha: formulario de login #}
+    <div class="col-lg-5 mx-auto mx-lg-0">
+      <div class="card shadow border-0">
+        <div class="card-body p-4 p-md-5">
+
+          <h2 class="h4 fw-bold mb-4 text-center">Iniciar sesión</h2>
+
+          {% comment %}
+            El formulario envía a /login/ (LoginRolView) para conservar toda la
+            lógica de autenticación y redirección por rol.
+            Los errores se mostrarán en /login/ si las credenciales son inválidas.
+          {% endcomment %}
+          <form method="post" action="/login/" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="id_username" class="form-label">Nombre de usuario</label>
+              <input type="text" name="username" id="id_username"
+                     class="form-control form-control-lg" autocomplete="username" autofocus>
+            </div>
+
+            <div class="mb-4">
+              <label for="id_password" class="form-label">Contraseña</label>
+              <input type="password" name="password" id="id_password"
+                     class="form-control form-control-lg" autocomplete="current-password">
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+{% endif %}
+
+{% endblock %}
